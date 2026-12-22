@@ -1,0 +1,580 @@
+/* ==========================================================================
+   Modern Daylight Routine — Distinct Semester Colors + Dark Major / Light Other
+   + Native Bottom Day Navigation Bar (No Dark Mode)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+
+  /* Sem 1 — Royal Cobalt Blue */
+  --s1-dark: #1E3A8A;
+  --s1-dark-end: #172554;
+  --s1-light: #EFF6FF;
+  --s1-border: #BFDBFE;
+  --s1-ink: #1D4ED8;
+
+  /* Sem 3 — Deep Forest Emerald */
+  --s3-dark: #065F46;
+  --s3-dark-end: #064E3B;
+  --s3-light: #ECFDF5;
+  --s3-border: #A7F3D0;
+  --s3-ink: #047857;
+
+  /* Sem 5 — Warm Terracotta Crimson */
+  --s5-dark: #9A3412;
+  --s5-dark-end: #7C2D12;
+  --s5-light: #FFF7ED;
+  --s5-border: #FED7AA;
+  --s5-ink: #C2410C;
+
+  /* Fallback */
+  --sg-dark: #1E293B;
+  --sg-dark-end: #0F172A;
+  --sg-light: #F8FAFC;
+  --sg-border: #E2E8F0;
+  --sg-ink: #334155;
+
+  --live-green: #10B981;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 18px 16px calc(92px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.live-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.day-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-day {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.day-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: #334155;
+}
+
+.live-clock {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.upcoming-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.upcoming-pill.is-zero {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.upcoming-pill.is-live {
+  background: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+/* Teacher Selector Strip */
+.teacher-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  background: #E9ECF0;
+}
+
+.teacher-pill {
+  height: 36px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+
+.teacher-pill:hover {
+  color: var(--text);
+}
+
+.teacher-pill.is-active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+/* Compact Visual Legend */
+.legend-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-sep {
+  color: var(--text-muted);
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatch-s1 { background: #1D4ED8; }
+.swatch-s3 { background: #047857; }
+.swatch-s5 { background: #C2410C; }
+.swatch-dark { background: #1E293B; }
+.swatch-light { background: #FFFFFF; border: 1.5px solid #94A3B8; }
+
+/* Main Slots */
+.slots-main {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* ==========================================================================
+   Semester Color Themes x Major (Dark Card) vs Other (Light Card)
+   ========================================================================== */
+.slot-card {
+  border-radius: 20px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.slot-row {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Dark cards for MAJOR classes */
+.slot-card--major {
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.35), 0 2px 5px rgba(15, 23, 42, 0.08);
+}
+
+.slot-card--major.sem-1 { background: linear-gradient(135deg, var(--s1-dark) 0%, var(--s1-dark-end) 100%); }
+.slot-card--major.sem-3 { background: linear-gradient(135deg, var(--s3-dark) 0%, var(--s3-dark-end) 100%); }
+.slot-card--major.sem-5 { background: linear-gradient(135deg, var(--s5-dark) 0%, var(--s5-dark-end) 100%); }
+.slot-card--major.sem-g { background: linear-gradient(135deg, var(--sg-dark) 0%, var(--sg-dark-end) 100%); }
+
+/* Light tinted cards for OTHER classes (MDC / AEC / SEC / Minor) */
+.slot-card--other {
+  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+}
+
+.slot-card--other.sem-1 { background: var(--s1-light); border: 1.5px solid var(--s1-border); color: var(--text); }
+.slot-card--other.sem-3 { background: var(--s3-light); border: 1.5px solid var(--s3-border); color: var(--text); }
+.slot-card--other.sem-5 { background: var(--s5-light); border: 1.5px solid var(--s5-border); color: var(--text); }
+.slot-card--other.sem-g { background: var(--sg-light); border: 1.5px solid var(--sg-border); color: var(--text); }
+
+/* Done state keeps semester color + Major/Other contrast, just softly calmed */
+.slot-card--done {
+  opacity: 0.64;
+  box-shadow: none;
+}
+
+/* Live Now card highlight */
+.slot-card--live {
+  box-shadow: 0 14px 32px -10px rgba(16, 185, 129, 0.28), 0 0 0 2px #10B981;
+}
+
+/* Status header bar (for Live Now or Next) */
+.slot-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.slot-card--major .live-indicator,
+.slot-card--major .live-remaining { color: #6EE7B7; }
+.slot-card--other .live-indicator,
+.slot-card--other .live-remaining { color: #047857; }
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.6; }
+}
+
+.live-remaining {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Time Column */
+.slot-time {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-right: 10px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-card--major .slot-time { border-right: 1px solid rgba(255, 255, 255, 0.18); }
+.slot-card--other .slot-time { border-right: 1px solid rgba(15, 23, 42, 0.11); }
+
+.slot-start {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.slot-end {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.slot-card--major .slot-start { color: #FFFFFF; }
+.slot-card--major .slot-end { color: rgba(255, 255, 255, 0.68); }
+.slot-card--other .slot-start { color: var(--text); }
+.slot-card--other .slot-end { color: var(--text-secondary); }
+
+/* Center Details */
+.slot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.slot-sem {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.slot-card--major .slot-sem { color: #FFFFFF; }
+.slot-card--other.sem-1 .slot-sem { color: var(--s1-ink); }
+.slot-card--other.sem-3 .slot-sem { color: var(--s3-ink); }
+.slot-card--other.sem-5 .slot-sem { color: var(--s5-ink); }
+
+.slot-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cat-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.slot-card--major .cat-tag {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.slot-card--other .cat-tag {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: var(--text);
+}
+
+.eta-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.slot-card--major .eta-tag { color: rgba(255, 255, 255, 0.85); }
+.slot-card--other .eta-tag { color: var(--text-secondary); }
+
+.done-tag {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.slot-card--major .done-tag { color: #A7F3D0; }
+.slot-card--other .done-tag { color: #059669; }
+
+/* Room Badge */
+.room-badge {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 11px;
+  border-radius: 12px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.slot-card--major .room-badge {
+  background: #FFFFFF;
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.slot-card--other.sem-1 .room-badge { background: var(--s1-ink); color: #FFFFFF; }
+.slot-card--other.sem-3 .room-badge { background: var(--s3-ink); color: #FFFFFF; }
+.slot-card--other.sem-5 .room-badge { background: var(--s5-ink); color: #FFFFFF; }
+.slot-card--other.sem-g .room-badge { background: var(--sg-ink); color: #FFFFFF; }
+
+/* Live Progress Bar */
+.progress-track {
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.slot-card--major .progress-track { background: rgba(255, 255, 255, 0.2); }
+.slot-card--other .progress-track { background: rgba(15, 23, 42, 0.1); }
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #10B981;
+}
+
+/* Tappable Tomorrow Card */
+.tomorrow-btn {
+  width: 100%;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1.5px solid #CBD5E1;
+  text-align: left;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.tomorrow-btn:hover {
+  border-color: var(--text);
+}
+
+.tomorrow-btn:active {
+  transform: scale(0.985);
+}
+
+.tomorrow-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #1D4ED8;
+}
+
+.tomorrow-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.tomorrow-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.empty-card {
+  padding: 28px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Native-App Fixed Bottom Day Tab Bar
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid #E5E7EB;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+}
+
+.bottom-nav-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.day-tab {
+  position: relative;
+  height: 44px;
+  border-radius: 13px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.day-tab:hover {
+  color: var(--text);
+  background: #F1F5F9;
+}
+
+.day-tab.is-active {
+  background: var(--text);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+
+.today-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #10B981;
+}
+
+.day-tab.is-active .today-dot {
+  background: #6EE7B7;
+}

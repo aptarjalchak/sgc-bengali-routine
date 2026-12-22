@@ -1,0 +1,4 @@
+# Keep raw spreadsheet export private locally
+sgc-routine.xlsx
+*.xlsx
+.DS_Store
