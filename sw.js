@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sgc-bengali-routine-v1';
+const CACHE_NAME = 'sgc-bengali-routine-v2';
 const PRECACHE = [
   './',
   './index.html',

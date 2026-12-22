@@ -297,26 +297,52 @@ button {
 .live-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
-.slot-card--major .live-indicator,
+.slot-card--major .live-indicator {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.slot-card--other .live-indicator {
+  background: #059669;
+  color: #FFFFFF;
+}
+
 .slot-card--major .live-remaining { color: #6EE7B7; }
-.slot-card--other .live-indicator,
 .slot-card--other .live-remaining { color: #047857; }
 
+.live-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseDot 1.8s infinite;
+}
+
+.pill-live-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 5px;
+  animation: pulseDot 1.8s infinite;
+}
+
 .live-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #10B981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28);
-  animation: pulseDot 2s infinite;
+  animation: pulseDot 1.8s infinite;
 }
 
 @keyframes pulseDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: 0.6; }
+  50% { transform: scale(1.16); opacity: 0.62; }
 }
 
 .live-remaining {
@@ -569,10 +595,17 @@ button {
 }
 
 .today-dot {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #10B981;
+}
+
+.today-dot--live {
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+  animation: pulseDot 1.8s infinite;
 }
 
 .day-tab.is-active .today-dot {

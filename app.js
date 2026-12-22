@@ -114,14 +114,14 @@ function renderTeachers() {
   });
 }
 
-function renderBottomTabs(todayName) {
+function renderBottomTabs(todayName, todayLive = false) {
   el.bottomDayTabs.innerHTML = COLLEGE_DAYS.map((day) => {
     const isActive = state.selectedDay === day;
     const isToday = todayName === day;
     return `
       <button type="button" role="tab" aria-selected="${isActive}" class="day-tab ${isActive ? 'is-active' : ''}" data-day="${day}">
         <span>${day.slice(0, 3)}</span>
-        ${isToday ? '<span class="today-dot" aria-label="Today"></span>' : ''}
+        ${isToday ? `<span class="today-dot ${todayLive ? 'today-dot--live' : ''}" aria-label="Today"></span>` : ''}
       </button>
     `;
   }).join('');
@@ -157,19 +157,23 @@ function renderSlots() {
     el.dayChip.hidden = true;
   }
 
-  renderBottomTabs(todayName);
+  const todayLive = getTeacherClasses(todayName).some((c) => nowMinutes >= c.startMin && nowMinutes < c.endMin);
+  renderBottomTabs(todayName, todayLive);
 
   const daySlots = getTeacherClasses(state.selectedDay);
   const liveSlots = isViewingToday ? daySlots.filter((c) => nowMinutes >= c.startMin && nowMinutes < c.endMin) : [];
   const upcomingSlots = isViewingToday ? daySlots.filter((c) => c.startMin > nowMinutes) : daySlots;
   const firstUpcomingKey = upcomingSlots.length > 0 ? `${upcomingSlots[0].startMin}-${upcomingSlots[0].room}` : null;
 
+  const liveIconSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>`;
+
   // Upcoming / Class Count Pill
   el.upcomingPill.classList.remove('is-zero', 'is-live');
   if (isViewingToday) {
     if (liveSlots.length > 0) {
       el.upcomingPill.classList.add('is-live');
-      el.upcomingPill.textContent = upcomingSlots.length > 0 ? `Live · ${upcomingSlots.length} upcoming` : 'Live now';
+      const liveText = upcomingSlots.length > 0 ? `Live · ${upcomingSlots.length} upcoming` : 'Live now';
+      el.upcomingPill.innerHTML = `<span class="pill-live-icon">${liveIconSvg}</span>${esc(liveText)}`;
     } else if (upcomingSlots.length > 0) {
       el.upcomingPill.textContent = `${upcomingSlots.length} upcoming`;
     } else {
@@ -218,7 +222,7 @@ function renderSlots() {
             ${
               isLive
                 ? `<div class="slot-status-bar">
-                    <span class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Now</span>
+                    <span class="live-indicator"><span class="live-icon">${liveIconSvg}</span>LIVE</span>
                     <span class="live-remaining">${esc(fmtDur(c.endMin - nowMinutes))} left</span>
                   </div>`
                 : ''
