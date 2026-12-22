@@ -298,6 +298,10 @@ async function init() {
 
   render();
   setInterval(renderSlots, 20000);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 }
 
 init();
